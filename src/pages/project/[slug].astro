@@ -1,0 +1,124 @@
+---
+import { sanityClient } from "../../lib/sanityClient";
+import imageUrlBuilder from "@sanity/image-url";
+import { ExternalLink, Github} from "lucide-react";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+
+const builder = imageUrlBuilder(sanityClient);
+const urlFor = (source: any) => builder.image(source).auto("format").fit("max").url();
+
+export async function getStaticPaths() {
+    const query = `*[_type == "project" && defined(slug.current)]{
+    "params": { "slug": slug.current }
+  }`;
+    const slugs = await sanityClient.fetch(query);
+    return slugs;
+}
+
+const { slug } = Astro.params;
+const projectQuery = `*[_type == "project" && slug.current == $slug][0]{
+  title,
+  details,
+  techStack,
+  features,
+  status,
+  type,
+  githubUrl,
+  liveUrl,
+  image
+}`;
+const project = await sanityClient.fetch(projectQuery, { slug });
+
+if (!project) {
+    throw new Error(`Project not found for slug: ${slug}`);
+}
+---
+<Navbar/>
+
+<section class="py-20 bg-gray-50 min-h-screen">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
+        <div class="text-center">
+            <h1 class="text-4xl sm:text-5xl font-bold text-gray-900 mb-4 hover:text-purple-600 transition-colors duration-300">
+                {project.title}
+            </h1>
+        </div>
+
+        {project.image && (
+                <div class="rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
+                    <img
+                            src={urlFor(project.image)}
+                            alt={project.title}
+                            class="w-full h-[350px] sm:h-[500px] object-cover object-center transition-transform duration-500 hover:scale-105"
+                    />
+                </div>
+        )}
+
+        {project.details && (
+                <div class="bg-white rounded-xl p-6 border border-gray-200 shadow-sm hover:shadow-md transition-shadow duration-300">
+                    <h2 class="text-2xl font-semibold text-gray-900 mb-4">Project Details</h2>
+                    <p class="text-gray-700 leading-relaxed text-justify">{project.details}</p>
+                </div>
+        )}
+
+        <div class="grid md:grid-cols-2 gap-8">
+            {project.features?.length > 0 && (
+                    <div class="bg-white rounded-xl p-6 border border-gray-200 shadow-sm hover:shadow-md transition-shadow duration-300">
+                        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Key Features</h2>
+                        <ul class="space-y-2">
+                            {project.features.map((f: any) => (
+                                    <li class="flex items-start">
+                                        <div class="w-2 h-2 bg-blue-500 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                                        <span class="text-gray-700">{f}</span>
+                                    </li>
+                            ))}
+                        </ul>
+                    </div>
+            )}
+
+            {project.techStack?.length > 0 && (
+                    <div class="bg-white rounded-xl p-6 border border-gray-200 shadow-sm hover:shadow-md transition-shadow duration-300">
+                        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Tech Stack</h2>
+                        <div class="flex flex-wrap gap-2">
+                            {project.techStack.map((tech: any) => (
+                                    <span class="px-3 py-1 bg-gradient-to-r from-blue-500 to-purple-600 text-white text-sm rounded-full font-medium shadow-md">
+                {tech}
+              </span>
+                            ))}
+                        </div>
+                    </div>
+            )}
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-4 mt-8">
+            {project.liveUrl && (
+                    <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-medium rounded-xl shadow-md hover:from-blue-600 hover:to-purple-700 transition-all duration-300 flex items-center gap-2"
+                    >
+                        <ExternalLink className="w-5 h-5" /> Live Demo
+                    </a>
+            )}
+            {project.githubUrl && (
+                    <a
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="px-6 py-3 border-2 border-blue-500 text-blue-500 font-medium rounded-xl hover:bg-blue-500 hover:text-white transition-all duration-300 flex items-center gap-2"
+                    >
+                        <Github className="w-5 h-5" /> Source Code
+                    </a>
+            )}
+        </div>
+
+    </div>
+</section>
+
+<Footer/>
+
+
+
+

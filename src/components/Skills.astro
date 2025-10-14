@@ -1,0 +1,93 @@
+---
+import { Code, Globe, Database, Wrench, Palette, Users } from 'lucide-react';
+
+const skillCategories = [
+    {
+        title: "Programming Languages",
+        skills: ["Python", "Java", "JavaScript"],
+        icon: Code,
+        color: "from-blue-500 to-blue-600",
+    },
+    {
+        title: "Web Development",
+        skills: ["HTML", "CSS", "Angular", "React.js", "Node.js", "Spring Boot"],
+        icon: Globe,
+        color: "from-green-500 to-green-600",
+    },
+    {
+        title: "Databases",
+        skills: ["MySQL", "MongoDB"],
+        icon: Database,
+        color: "from-purple-500 to-purple-600",
+    },
+    {
+        title: "Development Tools",
+        skills: ["GitHub", "Postman", "MATLAB", "MS Project", "Cisco Packet Tracer"],
+        icon: Wrench,
+        color: "from-orange-500 to-orange-600",
+    },
+    {
+        title: "Creative Tools",
+        skills: ["Canva", "Adobe Premiere Pro", "After Effects"],
+        icon: Palette,
+        color: "from-pink-500 to-pink-600",
+    },
+    {
+        title: "Soft Skills",
+        skills: ["Communication", "Leadership", "Creativity", "Time Management", "Problem-solving"],
+        icon: Users,
+        color: "from-teal-500 to-teal-600",
+    },
+];
+---
+
+<section id="skills" class="py-20 bg-gradient-to-br from-slate-50 via-white to-purple-50 relative overflow-hidden">
+    <div class="absolute inset-0">
+        <div class="absolute top-20 left-20 w-64 h-64 bg-purple-100 rounded-full opacity-40 blur-3xl"></div>
+        <div class="absolute bottom-20 right-20 w-80 h-80 bg-blue-100 rounded-full opacity-40 blur-3xl"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl sm:text-5xl font-bold text-gray-900 mb-4 hover:text-purple-600 transition-colors duration-300">
+                Skills & Technologies
+            </h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-purple-600 to-blue-600 mx-auto mb-8 rounded-full"></div>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                A comprehensive toolkit spanning programming, web development, creative design, and leadership
+            </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {skillCategories.map((category) => {
+                const Icon = category.icon;
+                return (
+                        <div class="group backdrop-blur-sm rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 border border-white/50 hover:scale-105 bg-stone-300">
+                            <div class="flex items-center mb-6">
+                                <div class={`w-12 h-12 bg-gradient-to-r ${category.color} rounded-full flex items-center justify-center mr-4 text-white group-hover:scale-110 transition-transform duration-300`}>
+                                    <Icon className="w-6 h-6" />
+                                </div>
+                                <h3 class="text-lg font-semibold text-gray-900 group-hover:text-purple-600 transition-colors duration-200">{category.title}</h3>
+                            </div>
+                            <div class="space-y-3">
+                                {category.skills.map((skill) => (
+                                        <div class="flex items-center group/skill">
+                                            <div class="w-2 h-2 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full mr-3 group-hover/skill:scale-150 transition-transform duration-200"></div>
+                                            <span class="text-gray-700 group-hover/skill:text-gray-900 transition-colors duration-200">{skill}</span>
+                                        </div>
+                                ))}
+                            </div>
+                        </div>
+                );
+            })}
+        </div>
+
+        <div class="mt-16 bg-gradient-to-r from-purple-600 via-blue-600 to-teal-500 rounded-2xl p-8 text-white text-center shadow-2xl hover:shadow-3xl transition-all duration-300 hover:scale-105">
+            <h3 class="text-2xl font-bold mb-4">Always Learning</h3>
+            <p class="text-lg opacity-90 max-w-2xl mx-auto">
+                Technology evolves rapidly, and so do I. I'm constantly expanding my skill set and staying updated
+                with the latest trends in software development, design, and emerging technologies.
+            </p>
+        </div>
+    </div>
+</section>

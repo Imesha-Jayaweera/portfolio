@@ -1,0 +1,143 @@
+---
+const contactInfo = [
+    {
+        type: "Email",
+        value: "imeshajayaweera9@gmail.com",
+        icon: "Mail",
+        link: "mailto:imeshajayaweera9@gmail.com",
+        color: "from-blue-500 to-blue-600",
+    },
+    {
+        type: "Phone",
+        value: "+94 78 169 4537",
+        icon: "Phone",
+        link: "tel:+94781694537",
+        color: "from-green-500 to-green-600",
+    },
+    {
+        type: "Location",
+        value: "10/A, Andawala, Madawala-Ulpotha, Matale",
+        icon: "MapPin",
+        link: null,
+        color: "from-purple-500 to-purple-600",
+    },
+];
+
+const socialLinks = [
+    {
+        platform: "LinkedIn",
+        url: "https://linkedin.com/in/imesha-jayaweera",
+        icon: "Linkedin",
+        color: "from-blue-600 to-blue-700",
+    },
+    {
+        platform: "GitHub",
+        url: "https://github.com/Imesha-Jayaweera",
+        icon: "Github",
+        color: "from-gray-700 to-gray-800",
+    },
+    {
+        platform: "YouTube",
+        url: "https://youtube.com/@Life_Shadow",
+        icon: "Youtube",
+        color: "from-red-500 to-red-600",
+    },
+];
+
+import { Mail, Phone, MapPin, Linkedin, Github, Youtube, Send } from 'lucide-react';
+const iconMap = { Mail, Phone, MapPin, Linkedin, Github, Youtube, Send };
+---
+
+<section id="contact" class="py-20 bg-gradient-to-br from-gray-900 via-slate-800 to-gray-900 relative overflow-hidden">
+    <div class="absolute inset-0">
+        <div class="absolute top-20 right-20 w-72 h-72 bg-blue-500 rounded-full opacity-10 blur-3xl"></div>
+        <div class="absolute bottom-20 left-20 w-96 h-96 bg-purple-500 rounded-full opacity-10 blur-3xl"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl sm:text-5xl font-bold text-white mb-4 hover:text-blue-300 transition-colors duration-300">Get In Touch</h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-400 mx-auto mb-8 rounded-full"></div>
+            <p class="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+                Ready to start your next project? Let's discuss how we can work together to bring your ideas to life.
+            </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-12">
+            <div class="space-y-8">
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 hover:bg-white/15 transition-all duration-300">
+                    <h3 class="text-2xl font-semibold text-white mb-6">Contact Information</h3>
+                    <div class="space-y-6">
+                        {contactInfo.map(info => {
+                            const Icon = iconMap[info.icon as keyof typeof iconMap];
+                            return (
+                                    <div class="flex items-start space-x-4 group hover:transform hover:scale-105 transition-all duration-200">
+                                        <div class={`w-12 h-12 bg-gradient-to-r ${info.color} rounded-full flex items-center justify-center text-white group-hover:scale-110 transition-transform duration-200`}>
+                                            <Icon className="w-5 h-5" />
+                                        </div>
+                                        <div>
+                                            <p class="font-medium text-white">{info.type}</p>
+                                            {info.link ? (
+                                                    <a href={info.link} class="text-blue-300 hover:text-blue-200 transition-colors duration-200 block mt-1">{info.value}</a>
+                                            ) : (
+                                                    <p class="text-gray-300 mt-1">{info.value}</p>
+                                            )}
+                                        </div>
+                                    </div>
+                            )
+                        })}
+                    </div>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 hover:bg-white/15 transition-all duration-300">
+                    <h3 class="text-2xl font-semibold text-white mb-6">Connect With Me</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        {socialLinks.map(social => {
+                            const Icon = iconMap[social.icon as keyof typeof iconMap];
+                            return (
+                                    <a href={social.url} target="_blank" rel="noopener noreferrer" class={`group flex items-center justify-center space-x-2 bg-gradient-to-r ${social.color} px-4 py-3 rounded-xl text-white font-medium hover:shadow-lg transition-all duration-300 hover:scale-105`}>
+                                        <Icon className ="w-5 h-5 group-hover:scale-110 transition-transform duration-200"/>
+                                        <span class="text-sm">{social.platform}</span>
+                                    </a>
+                            )
+                        })}
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white/10 backdrop-blur-md rounded-2xl shadow-xl p-8 border border-white/20 hover:bg-white/15 transition-all duration-300">
+                <h3 class="text-2xl font-semibold text-white mb-6">Send Me a Message</h3>
+                <form action="https://getform.io/f/aejemmnb" method="POST" class="space-y-6">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your full name" required
+                               class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-lg text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all duration-200"/>
+                    </div>
+
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="your.email@example.com" required
+                               class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-lg text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all duration-200"/>
+                    </div>
+
+                    <div>
+                        <label for="subject" class="block text-sm font-medium text-gray-300 mb-2">Subject</label>
+                        <input type="text" id="subject" name="subject" placeholder="Project inquiry, collaboration, etc." required
+                               class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-lg text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all duration-200"/>
+                    </div>
+
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-300 mb-2">Message</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Tell me about your project or how I can help you..." required
+                                  class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-lg text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all duration-200 resize-vertical"/>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white font-medium py-3 px-6 rounded-lg hover:from-blue-600 hover:to-purple-700 transition-all duration-300 hover:shadow-lg flex items-center justify-center">
+                        Send Message
+                        <Send className="w-4 h-4 ml-2"/>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

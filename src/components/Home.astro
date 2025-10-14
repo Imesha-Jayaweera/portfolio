@@ -1,0 +1,108 @@
+<section id="home" class="min-h-screen flex items-center bg-gradient-to-br from-gray-900 via-slate-800 to-gray-900 relative overflow-hidden">
+    <div class="absolute inset-0">
+        <div class="absolute top-20 right-20 w-72 h-72 bg-blue-500 rounded-full opacity-10 blur-3xl animate-pulse"></div>
+        <div class="absolute bottom-20 left-20 w-96 h-96 bg-purple-500 rounded-full opacity-10 blur-3xl animate-pulse delay-1000"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-full opacity-20 blur-3xl"></div>
+    </div>
+
+    <div class="absolute inset-0 overflow-hidden">
+        {Array.from({ length: 20 }).map((_, i) => (
+                <div
+                        class="absolute w-1 h-1 bg-blue-400 rounded-full opacity-20 animate-pulse"
+                        style={{
+                            left: `${Math.random() * 100}%`,
+                            top: `${Math.random() * 100}%`,
+                            animationDelay: `${Math.random() * 3}s`,
+                            animationDuration: `${2 + Math.random() * 2}s`,
+                        }}
+                ></div>
+        ))}
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="space-y-8 animate-fade-in">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-sm font-medium text-gray-300 shadow-lg hover:bg-white/15 transition-all duration-300">
+                    <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                    Available for opportunities
+                </div>
+
+                <div class="space-y-6 text-left text-slate-50 text-2xl font-semibold">
+                    <div class="space-y-4">
+                        <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-tight tracking-tight">
+                            <span class="block hover:text-blue-300 transition-colors duration-300">Imesha</span>
+                            <span class="block bg-gradient-to-r from-blue-400 via-purple-400 to-blue-500 bg-clip-text text-transparent hover:from-purple-400 hover:to-blue-400 transition-all duration-500">
+                Jayaweera
+              </span>
+                        </h1>
+                        <div class="space-y-2">
+                            <h2 class="text-xl sm:text-2xl lg:text-3xl text-gray-300 font-light">
+                                Software Developer & Tech Enthusiast
+                            </h2>
+                            <div class="flex items-center gap-2 text-gray-400">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c1.38 0 2.5-1.12 2.5-2.5S13.38 6 12 6 9.5 7.12 9.5 8.5 10.62 11 12 11z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 22s8-4.5 8-10.5S15.5 2 12 2 4 7.5 4 11.5 12 22 12 22z" />
+                                </svg>
+                                <span class="text-sm">Matale, Sri Lanka</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-lg text-gray-300 leading-relaxed max-w-xl font-light text-justify">
+                        Passionate undergraduate B.Sc. (Hons) Information Systems student at Rajarata University,
+                        dedicated to solving real-world problems through innovative technology solutions and creative digital experiences.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                        <a href="#projects" class="group inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white text-sm font-medium rounded-xl hover:from-blue-700 hover:to-purple-700 transition-all duration-300 transform hover:scale-105 hover:shadow-2xl shadow-lg">
+                            View My Work
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                            </svg>
+                        </a>
+
+                        <a href="#contact" class="group inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 backdrop-blur-md border border-white/20 text-gray-300 text-sm font-medium rounded-xl hover:bg-white/15 hover:border-white/30 hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+                            Contact Me
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="flex justify-center lg:justify-end">
+                <div class="relative">
+                    <div class="relative w-80 h-80 lg:w-96 lg:h-96">
+                        <div class="absolute inset-0 rounded-full bg-gradient-to-br from-blue-500 via-purple-600 to-blue-700 p-1 shadow-2xl">
+                            <div class="w-full h-full rounded-full overflow-hidden bg-gradient-to-br from-gray-50 to-white" style="clip-path:circle(85% at 50% 50%)">
+                                <img src="src/assets/profile.jpg" alt="Imesha Jayaweera" class="w-full h-full object-cover object-center" />
+                            </div>
+                        </div>
+
+                        <div class="absolute -top-4 -right-4 w-20 h-20 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl shadow-xl flex items-center justify-center text-white text-2xl">
+                            💻
+                        </div>
+                        <div class="absolute -bottom-6 -left-6 w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl shadow-lg flex items-center justify-center text-white text-xl">
+                            🚀
+                        </div>
+                        <div class="absolute top-8 -left-8 w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-500 rounded-full shadow-lg flex items-center justify-center text-white text-sm">
+                            ⚡
+                        </div>
+                    </div>
+
+                    <div class="absolute -z-10 top-10 right-10 grid grid-cols-3 gap-2">
+                        {Array.from({ length: 9 }).map((_, i) => (
+                                <div class="w-2 h-2 bg-blue-400 rounded-full opacity-30"></div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <div class="w-6 h-10 border-2 border-gray-400 rounded-full flex justify-center hover:border-gray-300 transition-colors duration-200">
+                <div class="w-1 h-3 bg-gray-400 rounded-full mt-2 animate-pulse"></div>
+            </div>
+        </div>
+    </div>
+</section>

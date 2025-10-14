@@ -1,0 +1,110 @@
+---
+import { Globe, Video, Palette, ArrowRight } from "lucide-react";
+
+const services = [
+    {
+        title: "Web Design & Development",
+        description: "Responsive websites with modern frameworks and backend integration",
+        features: [
+            "Modern, responsive design",
+            "Frontend development with React.js/Angular",
+            "Backend integration with Node.js/Spring Boot",
+            "Database design and management",
+            "Performance optimization",
+        ],
+        icon: Globe,
+        color: "from-blue-500 to-blue-600",
+    },
+    {
+        title: "Video Editing",
+        description: "Short-form, impactful video content using professional editing tools",
+        features: [
+            "Professional video editing",
+            "Motion graphics and effects",
+            "Color grading and audio enhancement",
+            "Social media content optimization",
+            "Brand storytelling through video",
+        ],
+        icon: Video,
+        color: "from-purple-500 to-purple-600",
+    },
+    {
+        title: "UI/UX Design (Basic)",
+        description: "Clean, intuitive interfaces focusing on usability and mobile responsiveness",
+        features: [
+            "User interface design",
+            "User experience optimization",
+            "Mobile-first design approach",
+            "Prototyping and wireframing",
+            "Usability testing and iteration",
+        ],
+        icon: Palette,
+        color: "from-pink-500 to-pink-600",
+    },
+];
+---
+
+<section id="services" class="py-20 bg-gradient-to-br from-gray-900 via-slate-800 to-gray-900 relative overflow-hidden">
+    <div class="absolute inset-0">
+        <div class="absolute top-20 right-20 w-72 h-72 bg-blue-500 rounded-full opacity-10 blur-3xl"></div>
+        <div class="absolute bottom-20 left-20 w-96 h-96 bg-purple-500 rounded-full opacity-10 blur-3xl"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl sm:text-5xl font-bold text-white mb-4 hover:text-blue-300 transition-colors duration-300">Services</h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-400 mx-auto mb-8 rounded-full"></div>
+            <p class="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+                Comprehensive digital solutions combining technical expertise with creative vision
+            </p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-8">
+            {services.map((service) => {
+                const Icon = service.icon;
+                return (
+                        <div class="group bg-white/10 backdrop-blur-md rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 border border-white/20 hover:bg-white/15 hover:border-white/30 hover:scale-105">
+                            <div class="text-center mb-6">
+                                <div class={`w-16 h-16 bg-gradient-to-r ${service.color} rounded-full flex items-center justify-center mx-auto mb-4 text-white group-hover:scale-110 transition-transform duration-300`}>
+                                    <Icon className="w-8 h-8" />
+                                </div>
+                                <h3 class="text-xl font-semibold text-white mb-3 group-hover:text-blue-300 transition-colors duration-200">{service.title}</h3>
+                                <p class="text-gray-300 leading-relaxed">{service.description}</p>
+                            </div>
+
+                            <div class="space-y-3 mb-8">
+                                {service.features.map((feature) => (
+                                        <div class="flex items-start">
+                                            <div class="w-2 h-2 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                                            <span class="text-gray-300 text-sm">{feature}</span>
+                                        </div>
+                                ))}
+                            </div>
+
+                            <div class="mt-8">
+                                <a href="#contact" class="inline-flex items-center justify-center w-full px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-medium rounded-xl hover:from-blue-600 hover:to-purple-700 transition-all duration-300 hover:shadow-lg">
+                                    Get Started
+                                    <ArrowRight className="w-4 h-4 ml-2" />
+                                </a>
+                            </div>
+                        </div>
+                );
+            })}
+        </div>
+
+        <div class="mt-16 text-center">
+            <div class="bg-white/10 backdrop-blur-md rounded-2xl shadow-xl p-8 max-w-2xl mx-auto border border-white/20 hover:bg-white/15 hover:border-white/30 transition-all duration-300">
+                <h3 class="text-2xl font-semibold text-white mb-4">Custom Solutions</h3>
+                <p class="text-gray-300 leading-relaxed mb-6">
+                    Every project is unique. I work closely with clients to understand their specific needs
+                    and deliver tailored solutions that exceed expectations. Let's discuss how I can help
+                    bring your vision to life.
+                </p>
+                <a href="#contact" class="inline-flex items-center px-6 py-3 border-2 border-blue-400 text-blue-400 font-medium rounded-xl hover:bg-blue-400 hover:text-white transition-all duration-300">
+                    Discuss Your Project
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

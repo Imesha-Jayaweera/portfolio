@@ -1,0 +1,31 @@
+---
+import Navbar from "../components/Navbar.astro";
+import About from "../components/About.astro";
+import Home from "../components/Home.astro";
+import Skills from "../components/Skills.astro";
+import Contact from "../components/Contact.astro";
+import Services from "../components/Services.astro";
+import Experiences from "../components/Experiences.astro";
+import Projects from "../pages/project/projects.astro";
+import Footer from "../components/Footer.astro";
+const { title } = Astro.props;
+---
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <link rel="stylesheet" href="/src/styles/global.css" />
+</head>
+<body class="bg-white text-gray-800">
+<Navbar />
+<Home/>
+<About/>
+<Experiences/>
+<Skills/>
+<Services/>
+<Projects/>
+<Contact/>
+<Footer/>
+</body>
+</html>

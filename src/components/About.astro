@@ -1,0 +1,120 @@
+---
+import { GraduationCap, Award, Clock } from 'lucide-react';
+
+const education = [
+    {
+        period: "2022 - Present",
+        institution: "Rajarata University of Sri Lanka",
+        degree: "B.Sc. (Hons) in Information Systems",
+        details: "GPA 3.62 | Expected 2026",
+        status: "current",
+    },
+    {
+        period: "2018 - 2020",
+        institution: "Sri Sangamitta Girls' National School",
+        degree: "GCE Advanced Level",
+        details: "Commerce Stream | Results: 1A, 1B, 1C",
+        status: "completed",
+    },
+    {
+        period: "2006 - 2017",
+        institution: "Cp/Na Andawala M.V",
+        degree: "GCE Ordinary Level",
+        details: "Results: 5A, 2B, 2C",
+        status: "completed",
+    },
+];
+
+const coreValues = [
+    "Continuous learning and adaptation to new technologies",
+    "Problem-solving through innovative and practical solutions",
+    "Collaborative teamwork and effective communication",
+    "Creating meaningful impact through technology",
+];
+---
+
+<section id="about" class="py-20 bg-gradient-to-br from-slate-50 via-white to-blue-50 relative overflow-hidden">
+    <div class="absolute inset-0">
+        <div class="absolute top-20 left-20 w-64 h-64 bg-blue-100 rounded-full opacity-30 blur-3xl"></div>
+        <div class="absolute bottom-20 right-20 w-80 h-80 bg-purple-100 rounded-full opacity-30 blur-3xl"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl sm:text-5xl font-bold text-gray-900 mb-4 hover:text-blue-600 transition-colors duration-300">
+                About Me
+            </h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto mb-8 rounded-full"></div>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                A passionate technology enthusiast on a journey to master software development and innovation.
+                I believe in the power of technology to solve real-world problems and create meaningful impact.
+            </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-12 items-start">
+            <div class="space-y-8">
+                <div class="backdrop-blur-sm rounded-2xl p-8 shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 border border-white/50 bg-zinc-200 transform hover:scale-105 cursor-pointer">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mr-4 hover:scale-110 transition-transform duration-300">
+                            <GraduationCap className="w-6 h-6 text-white"/>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-gray-900">My Journey</h3>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed mb-6 text-justify">
+                        As an undergraduate student at Rajarata University of Sri Lanka, I'm pursuing my B.Sc. (Hons)
+                        in Information Systems with a strong focus on web development, DevOps, and software engineering.
+                        My academic journey is complemented by hands-on experience in programming, video editing, and leadership roles.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed text-justify">
+                        Beyond academics, I'm actively involved in content creation through my YouTube channel "Life Shadow,"
+                        where I produce motivational content. I also contribute as a volunteer developer and video editor
+                        at AIESEC in Rajarata, combining my technical skills with creative expression.
+                    </p>
+                </div>
+
+                <div class="bg-white/70 backdrop-blur-sm rounded-2xl p-8 shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 border border-white/50 transform hover:scale-105 cursor-pointer">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-600 rounded-full flex items-center justify-center mr-4 hover:scale-110 transition-transform duration-300">
+                            <Award className="w-6 h-6 text-white"/>
+                        </div>
+                        <h4 class="text-lg font-semibold text-gray-900">Core Values</h4>
+                    </div>
+                    <ul class="space-y-4">
+                        {coreValues.map((value) => (
+                                <li class="flex items-start group">
+                                    <span class="text-blue-600 mr-3 text-lg group-hover:scale-125 transition-transform duration-200">•</span>
+                                    <span class="text-gray-600 group-hover:text-gray-800 transition-colors duration-200">{value}</span>
+                                </li>
+                        ))}
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-white/70 backdrop-blur-sm rounded-2xl p-8 shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 border border-white/50 transform hover:scale-105 cursor-pointer">
+                <div class="flex items-center mb-8">
+                    <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-teal-600 rounded-full flex items-center justify-center mr-4 hover:scale-110 transition-transform duration-300">
+                        <Clock className="w-6 h-6 text-white"/>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-gray-900">Education</h3>
+                </div>
+                <div class="space-y-6">
+                    {education.map((edu) => (
+                            <div class="relative pl-8 pb-8 border-l-2 border-gray-200 last:border-l-0 last:pb-0 group">
+                                <div class={`absolute -left-3 w-6 h-6 rounded-full border-4 border-white shadow-md transition-all duration-300 group-hover:scale-125 ${edu.status === 'current' ? 'bg-blue-600' : 'bg-gray-400'}`}></div>
+                                <div class="bg-gradient-to-r from-white to-gray-50 rounded-lg p-6 hover:shadow-xl hover:-translate-y-1 hover:scale-105 transition-all duration-300 cursor-pointer border hover:border-blue-200">
+                                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
+                                        <h4 class="text-lg font-semibold text-gray-900 hover:text-blue-600 transition-colors duration-200">{edu.degree}</h4>
+                                        <span class={`text-sm px-3 py-1 rounded-full font-medium whitespace-nowrap ${edu.status === 'current' ? 'bg-blue-100 text-blue-800' : 'bg-gray-100 text-gray-600'}`}>
+                    {edu.period}
+                  </span>
+                                    </div>
+                                    <p class="text-blue-600 font-medium mb-2 hover:text-blue-700 transition-colors duration-200">{edu.institution}</p>
+                                    <p class="text-gray-600">{edu.details}</p>
+                                </div>
+                            </div>
+                    ))}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

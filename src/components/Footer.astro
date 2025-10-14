@@ -1,0 +1,54 @@
+---
+import { Github, Linkedin, Youtube, Mail } from "lucide-react";
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="bg-gray-900 text-white py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-24 items-start text-center sm:text-left">
+
+            <div>
+                <h3 class="text-2xl font-bold mb-2">
+                    Imesha <span class="text-blue-400">Jayaweera</span>
+                </h3>
+                <p class="text-gray-400 leading-relaxed text-sm text-justify">
+                    Passionate software developer and tech enthusiast dedicated to creating innovative solutions and meaningful digital experiences.
+                </p>
+            </div>
+
+            <div>
+                <h4 class="text-lg font-semibold mb-2">Quick Links</h4>
+                <nav class="space-y-1 text-sm">
+                    <a href="#home" class="block text-gray-400 hover:text-white transition-colors duration-200">Home</a>
+                    <a href="#about" class="block text-gray-400 hover:text-white transition-colors duration-200">About</a>
+                    <a href="#experience" class="block text-gray-400 hover:text-white transition-colors duration-200">Experience</a>
+                    <a href="#projects" class="block text-gray-400 hover:text-white transition-colors duration-200">Projects</a>
+                    <a href="#contact" class="block text-gray-400 hover:text-white transition-colors duration-200">Contact</a>
+                </nav>
+            </div>
+
+            <div>
+                <h4 class="text-lg font-semibold mb-2">Connect</h4>
+                <div class="flex justify-center sm:justify-start space-x-4">
+                    <a href="https://github.com/Imesha-Jayaweera" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition-colors duration-200">
+                        <Github size={24} />
+                    </a>
+                    <a href="https://linkedin.com/in/imesha-jayaweera" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition-colors duration-200">
+                        <Linkedin size={24} />
+                    </a>
+                    <a href="https://youtube.com/@Life_Shadow" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition-colors duration-200">
+                        <Youtube size={24} />
+                    </a>
+                    <a href="mailto:imeshajayaweera9@gmail.com" class="text-gray-400 hover:text-white transition-colors duration-200">
+                        <Mail size={24} />
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="border-t border-gray-800 mt-8 pt-4 text-center text-sm text-gray-400">
+            &copy; {currentYear} Imesha Jayaweera. All rights reserved. Built with Astro & Tailwind CSS.
+        </div>
+    </div>
+</footer>
